@@ -1,205 +1,320 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap"
-      rel="stylesheet"
-    />
-    <title>Portifólio</title>
-  </head>
-  <body>
-    <div class="flags">
-      <a href="https://jonathanabrantes.github.io/"><img src="./assets/brazil.png" alt=""></a>
-      <a href="https://jonathanabrantes.github.io/resume"><img src="./assets/united-states.png" alt=""></a>
-    </div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonathan Abrantes · AI & Platform Engineer</title>
+  <meta name="description" content="Resume of Jonathan Abrantes, AI & Platform Engineer. Kubernetes, Cloud & DevOps for mission-critical systems. MIT Technology Review Innovators Under 35 Brasil 2025.">
+  <meta property="og:title" content="Jonathan Abrantes · AI & Platform Engineer">
+  <meta property="og:description" content="Kubernetes, Cloud & DevOps for mission-critical systems. MIT Technology Review Innovators Under 35 Brasil 2025.">
+  <meta property="og:url" content="https://jonathanabrantes.github.io/">
+  <meta property="og:type" content="profile">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14171c;
+      --muted: #59606b;
+      --line: #e3e6ea;
+      --accent: #0b6e69;
+      --accent-soft: #e6f2f1;
+      --paper: #ffffff;
+      --bg: #f4f5f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 24px auto 12px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 600 13px/1 "Inter", system-ui, sans-serif;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:hover { color: #fff; filter: brightness(1.1); }
+    .btn svg { width: 16px; height: 16px; }
+
+    .page {
+      max-width: 210mm;
+      margin: 0 auto 40px;
+      background: var(--paper);
+      padding: 14mm 15mm;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+      border-radius: 4px;
+    }
+
+    header { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+    h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .role { font-size: 12pt; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    .contact {
+      margin-top: 8px;
+      display: flex; flex-wrap: wrap; gap: 4px 16px;
+      font-size: 9pt; color: var(--muted);
+    }
+    .contact a { color: var(--ink); border-bottom: 1px solid var(--line); }
+
+    .award {
+      margin-top: 12px;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 7px 12px;
+      font-size: 9.5pt;
+    }
+    .award strong { color: var(--accent); }
+
+    section { margin-top: 14px; }
+    h2 {
+      font-size: 9pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent);
+      padding-bottom: 4px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .summary { color: var(--ink); }
+
+    .job { margin-bottom: 11px; break-inside: avoid; }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .job-title { font-weight: 700; font-size: 10.5pt; }
+    .job-title .org { font-weight: 500; color: var(--muted); }
+    .dates { font-size: 8.5pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .job-meta { font-size: 8.5pt; color: var(--muted); margin-top: 1px; }
+    ul { margin: 4px 0 0 16px; }
+    li { margin: 2px 0; }
+    li::marker { color: var(--accent); }
+    .stack { font-size: 8.5pt; color: var(--muted); margin-top: 4px; }
+    .stack b { color: var(--ink); font-weight: 600; }
+
+    .skills { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; }
+    .skills dt { font-weight: 600; }
+    .skills dd { color: var(--ink); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .item { margin-bottom: 6px; break-inside: avoid; }
+    .item .name { font-weight: 600; }
+    .item .meta { font-size: 8.5pt; color: var(--muted); }
+
+    .footer-note { margin-top: 14px; font-size: 8pt; color: var(--muted); text-align: center; }
+
+    @media (max-width: 640px) {
+      body { font-size: 14px; }
+      .toolbar { margin-top: 16px; }
+      .page { padding: 20px 16px; border-radius: 0; box-shadow: none; }
+      h1 { font-size: 28px; }
+      .job-head { flex-direction: column; gap: 0; }
+      .skills { grid-template-columns: 1fr; gap: 0; }
+      .skills dd { margin-bottom: 8px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4; margin: 12mm 13mm; }
+    @media print {
+      body { background: #fff; font-size: 9.5pt; }
+      .toolbar, .footer-note { display: none; }
+      .page { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      a { border-bottom: none !important; }
+      h2 { break-after: avoid; }
+      .award { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <a class="btn" href="./jonathan-abrantes-resume.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download PDF
+    </a>
+  </div>
+
+  <main class="page">
     <header>
-      <div>
-        <img
-          src="https://avatars.githubusercontent.com/u/54941941?s=400&u=dd1d90e84014ad517f65b9f71a743e9cb85dd575&v=4"
-          alt="Jonathan Abrantes"
-        />
+      <h1>Jonathan Abrantes</h1>
+      <div class="role">AI &amp; Platform Engineer · Kubernetes, Cloud &amp; DevOps</div>
+      <div class="contact">
+        <span>Brasília, Brazil · Open to remote</span>
+        <a href="https://www.linkedin.com/in/iamabrantes/">linkedin.com/in/iamabrantes</a>
+        <a href="https://github.com/jonathanabrantes">github.com/jonathanabrantes</a>
+        <a href="https://jonathanabrantes.github.io/">jonathanabrantes.github.io</a>
+      </div>
+      <div class="award">
+        <span>🏆</span>
+        <span><strong>MIT Technology Review Innovators Under 35 Brasil 2025</strong></span>
       </div>
     </header>
-    <main>
-      <section class="about">
-        <div>
-          <h1>Sobre Mim</h1>
-          <p>Com mais de nove anos de experiência em Tecnologia da Informação, comecei minha carreira ascendendo de um estágio para um papel de liderança técnica no Sicoob. Posteriormente, adquiri experiência como Analista de DevOps na 4Linux, lidando com administração de sistemas Linux e automação de processos. Atualmente, atuo como Consultor Sênior de DevOps na Agap2IT Portugal, trabalhando com tecnologias avançadas como Kubernetes, Docker, Ansible, Jenkins, e ferramentas de monitoramento, como Nagios e Grafana.</p>
-        </div>
-      </section>
-      <section class="formations">
-        <div class="experiences">
-          <h2>Experiência profissional</h2>
-          <h3> - Consultor DevOps Senior</h3>
-          <p>2023 - Atual (Agap2IT Portugal)</p>
-          <p>Responsável pelos ambientes SAAS e IAAS de tecnologias relacionadas a SmartCities em regiões da Espanha. Usando Docker em IAAS e Kubernetes em SAAS.</p>
-          <ul>
-            <li><p>- Kubernetes Openshift;</p></li>
-            <li><p>- Implantações automatizadas em VMs;</p></li>
-            <li><p>- Ansible;</p></li>
-            <li><p>- Jenkins;</p></li>
-            <li><p>- Docker/Docker Compose;</p></li>
-            <li><p>- Nagios;</p></li>
-            <li><p>- Grafana;</p></li>
-            <li><p>- Splunk.</p></li>
-          </ul>
-          <h3> - Analista DevOps</h3>
-          <p>2022 - 2023 (4Linux)</p>
-          <p>Responsável pela manutenção de um cluster de containers que possuem o maior parque de estoque de estações de trabalho do mundo utilizando a solução OCS Inventory para um ambiente de centenas de milhares de máquinas, responsável pelas alterações no código fonte da solução de acordo com a necessidade da Caixa Econômica Federal usando PERL. Responsável pela manutenção da infraestrutura interna da 4Linux, gerenciando as soluções da empresa também em clusters de containers em nuvem (AWS, GCP e Azure). Responsável por ministrar aulas sobre tecnologias relacionadas ao DevOps e ser criador de conteúdo no Blog interno e Twitch.</p>
-          <ul>
-            <li><p>- Docker/Docker Compose/Docker Swarm;</p></li>
-            <li><p>- Gerenciamento de Núvem AWS e GCP;</p></li>
-            <li><p>- Kubernetes EKS;</p></li>
-            <li><p>- CI/CD Jenkins;</p></li>
-            <li><p>- Linux System Administrator;</p></li>
-            <li><p>- Ansible/Ansible AWX;</p></li>
-            <li><p>- Edição e criação de imagens Debian para parque da Caixa;</p></li>
-            <li><p>- Edição de módulos do OCS para inventário de parque da Caixa;</p></li>
-            <li><p>- Elaboração e implantação de projetos no ambiente da Caixa;</p></li>
-            <li><p>- Instrutor de Cloud (AWS, GCP, Azure e OCI), Linux e Soluções Opensource;</p></li>
-            <li><p>- Criador de conteúdo em Blog e na Twitch.</p></li>
-          </ul>
-          <h3> - Assistente de Infraestrutura de Redes</h3>
-          <p>2016 - 2021 (Sicoob Soluções de Pagamentos)</p>
-          <p>Crescimento profissional na área de suporte técnico, começando como estagiário e se tornando líder técnico de uma equipe de 9 pessoas, gerenciando a equipe e atuando também na área de suporte. Ao mesmo tempo responsável pela área de infraestrutura do Sicoob Pagamentos, operando servidores Linux, pipeline de CI/CD e principal responsável pela área de movimentação/envio/recebimento de arquivos através da ferramenta IBM Connect Direct.</p>
-          <ul>
-            <li><p>- Infraestrutura como código: Ansible;</p></li>
-            <li><p>- Administração do OVM(Oracle VM Manager);</p></li>
-            <li><p>- Instalação e administração de: servidores de aplicação (Jboss e Tomcat);</p></li>
-            <li><p>- Ferramentas de gerenciamento de código fonte (Git e Bitbucket);</p></li>
-            <li><p>- Ferramenta de integração contínua Jenkins;</p></li>
-            <li><p>- Ferramentas de monitoramento (Zabbix, Nagios e Grafana);</p></li>
-            <li><p>- Instalação/Configuração e administração do Openshift;</p></li>
-            <li><p>- Realização de troubleshooting em ambientes de missão crítica;</p></li>
-            <li><p>- Automatização de tarefas e processos batch desenvolvendo scripts em: Powershell e Bash;</p></li>
-            <li><p>- Administração de sistemas operacionais linux (Red Hat Enterprise Linux 7, Oracle Linux 7), AIX (6.1 e 7.1), Windows, Windows Server e MacOs;</p></li>
-            <li><p>- Automatização de processos Windows/Linux/Aix;</p></li>
-            <li><p>- Movimentação de arquivos IBM File Agent/Connect e LocalCarrier;</p></li>
-            <li><p>- Gerenciamento de AD(Usuários, Grupos, Permissões, GPO, WSUS, DHCP, DNS);</p></li>
-            <li><p>- Suporte técnico em categorias de primeiro, segundo e terceiro nível;</p></li>
-            <li><p>- Manutenção e montagem de redes cabeadas e wireless;</p></li>
-            <li><p>- Configurações e gerenciamento de Ramais PABX;</p></li>
-            <li><p>- Gerenciamento de audioconferência e videoconferência;</p></li>
-            <li><p>- Gerenciamento de impressoras;</p></li>
-            <li><p>- Outsourcing de suprimentos;</p></li>
-            <li><p>- Gerenciamento da ferramenta de antispam GFI;</p></li>
-            <li><p>- Montagem de pareceres de compras de equipamentos de TI, licenças e softwares;</p></li>
-            <li><p>- Lecionar atividades de administração de servidores Windows(AD/GPO/DNS) e atividades cotidianas de Helpdesk do Sicoob;</p></li>
-            <li><p>- Projetos de integração da ferramenta Comunix no ambiente Cabal Brasil/Sicoob.</p></li>
-          </ul>
 
-          <h3> - Estagiário</h3>
-          <p>2016 - 2021 (Sistema Fibra)</p>
-          <p>Responsável pelas tarefas de suporte técnico do SESI Taguatinga.</p>
-          <ul>
-            <li><p>- Suporte técnico nas categorias de primeiro, segundo e terceiro nível;</p></li>
-            <li><p>- Manutenção e montagem de redes cabeadas e wireless;</p></li>
-            <li><p>- Gestão de audioconferências e videoconferências;</p></li>
-            <li><p>- Gerenciamento de impressoras;</p></li>
-            <li><p>- Assessoria em compras de equipamentos de TI, licenças e softwares.</p></li>
-          </ul>
-        </div>
-      </section>
-      <section class="formations">
-        <div >
-          <h2>Formações</h2>
-          <ul>
-            <li>
-              <h3>UPIS-União Pioneira de Integração Social</h3>
-              <p>Sistemas de Informação - Bacharel</p>
-              <p class="lightier">2014-2019 (Concluído)</p>
-            </li><br>
-            <li>
-              <h3>Escola Técnica de Brasília</h3>
-              <p>Técnico em Informática</p>
-              <p class="lightier">2013-2014 (Concluído)</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <section class="formations">
-        <div>
-          <h2>Certificações*</h2>
-          <ul>
-            <li>
-              <p>Google Cloud Essentials</p>
-              <p class="lightier">2023</p>
-            </li>
-          </ul>
-          <ul>
-            <li>
-              <p>Oracle Cloud Infrastructure 2023 Certified Foundations Associate</p>
-              <p class="lightier">2023</p>
-            </li>
-          </ul>
-          <ul>
-            <li>
-              <a href="./Curriculo.pdf"><p><br>*Para ver todos os cursos concluídos, acesse o currículo completo clicando aqui!</p></a>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <section class="languages">
-        <div>
-          <h2>Idiomas</h2>
-          <ul>
-            <li>
-              <p>
-                Inglês - Avançado
-              </p>
-            </li>
-            <li>
-              <p>
-                Espanhol - Intermediário
-              </p>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <!-- <section>
-        <div>
-          <h2>Projetos</h2>
-          <p>Tendo em vista que muitos dos projetos são projetos pessoais e para aplicar o que absorvo em meus estudos, aqui estão alguns no github.</p>
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        AI &amp; Platform Engineer with over 10 years building and running mission-critical infrastructure across finance, telecom, Smart Cities and startups.
+        I design Kubernetes and cloud platforms, automate delivery with CI/CD and Infrastructure as Code, and put LLM-powered features into production.
+        As a startup CTO, I took a product from MVP to production and led its engineering team. I bring that same mix of business sense and hands-on engineering to platform and AI work.
+      </p>
+    </section>
 
-        </div>
-      </section> -->
+    <section>
+      <h2>Experience</h2>
 
-      <section class="contact-me">
-        <div>
-          <h2>Minhas redes</h2>
-          <p>Se conecte comigo agora mesmo!</p>
-          <ul class="social-list">
-            <li>
-              <a href="https://www.linkedin.com/in/iamabrantes/" target="_blank" rel="noopener noreferrer" title="Linkedin">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M26.5 4.5H5.5C4.94772 4.5 4.5 4.94772 4.5 5.5V26.5C4.5 27.0523 4.94772 27.5 5.5 27.5H26.5C27.0523 27.5 27.5 27.0523 27.5 26.5V5.5C27.5 4.94772 27.0523 4.5 26.5 4.5Z" stroke="#EEEEEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M15 14V22" stroke="#EEEEEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M11 14V22" stroke="#EEEEEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M15 17.5C15 16.5717 15.3687 15.6815 16.0251 15.0251C16.6815 14.3687 17.5717 14 18.5 14C19.4283 14 20.3185 14.3687 20.9749 15.0251C21.6313 15.6815 22 16.5717 22 17.5V22" stroke="#EEEEEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M11 11.5C11.8284 11.5 12.5 10.8284 12.5 10C12.5 9.17157 11.8284 8.5 11 8.5C10.1716 8.5 9.5 9.17157 9.5 10C9.5 10.8284 10.1716 11.5 11 11.5Z" fill="#EEEEEE"/>
-                </svg>                  
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/jonathanabrantes" target="_blank" rel="noopener noreferrer" title="Github">
-                <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
-                  width="32" height="32"
-                  viewBox="0 0 26 26"
-                  style=" fill:#FFFFFF;">
-                  <path 
-                    d="M 13 0.1875 C 5.925781 0.1875 0.1875 5.925781 0.1875 13 C 0.1875 20.074219 5.925781 25.8125 13 25.8125 C 20.074219 25.8125 25.8125 20.074219 25.8125 13 C 25.8125 5.925781 20.074219 0.1875 13 0.1875 Z M 13 2.1875 C 18.960938 2.1875 23.8125 7.039063 23.8125 13 C 23.8125 13.46875 23.777344 13.921875 23.71875 14.375 C 23.519531 14.324219 22.894531 14.164063 22.21875 14.15625 C 21.613281 14.148438 20.886719 14.25 20.5 14.3125 C 20.601563 13.898438 20.6875 13.457031 20.6875 13 C 20.6875 11.859375 20.257813 10.75 19.5 9.8125 C 19.78125 8.929688 20.171875 6.921875 19.40625 6.15625 C 17.53125 6.15625 16.476563 7.347656 16.28125 7.59375 C 15.421875 7.28125 14.492188 7.125 13.5 7.125 C 12.53125 7.125 11.59375 7.265625 10.75 7.5625 C 10.488281 7.246094 9.453125 6.15625 7.65625 6.15625 C 6.90625 6.90625 7.28125 8.839844 7.5625 9.75 C 6.769531 10.703125 6.3125 11.832031 6.3125 13 C 6.3125 13.429688 6.347656 13.859375 6.4375 14.25 C 6.109375 14.222656 4.777344 14.125 4.25 14.125 C 3.722656 14.125 2.855469 14.238281 2.28125 14.375 C 2.222656 13.921875 2.1875 13.46875 2.1875 13 C 2.1875 7.039063 7.039063 2.1875 13 2.1875 Z M 4.25 14.375 C 4.769531 14.375 6.371094 14.519531 6.53125 14.53125 C 6.558594 14.625 6.589844 14.71875 6.625 14.8125 C 6.097656 14.769531 4.96875 14.695313 4.25 14.78125 C 3.371094 14.886719 2.722656 15.234375 2.46875 15.375 C 2.414063 15.128906 2.351563 14.875 2.3125 14.625 C 2.863281 14.496094 3.761719 14.375 4.25 14.375 Z M 22.21875 14.40625 C 22.875 14.414063 23.519531 14.554688 23.6875 14.59375 C 23.671875 14.707031 23.644531 14.824219 23.625 14.9375 C 23.539063 14.914063 22.757813 14.675781 21.9375 14.65625 C 21.535156 14.644531 20.898438 14.710938 20.40625 14.75 C 20.429688 14.6875 20.449219 14.625 20.46875 14.5625 C 20.808594 14.515625 21.617188 14.398438 22.21875 14.40625 Z M 21.90625 14.90625 C 22.703125 14.925781 23.546875 15.175781 23.59375 15.1875 C 22.855469 18.777344 20.335938 21.699219 17 23.03125 L 17 21.3125 C 17 20.230469 16.355469 18.824219 15.4375 18.125 C 18.023438 17.753906 19.632813 16.609375 20.3125 15 C 20.777344 14.960938 21.488281 14.894531 21.90625 14.90625 Z M 5.0625 15 C 5.777344 15.003906 6.417969 15.039063 6.71875 15.0625 C 7.414063 16.636719 9.011719 17.757813 11.5625 18.125 C 11.273438 18.347656 11.003906 18.636719 10.78125 18.96875 C 10.773438 18.980469 10.757813 18.988281 10.75 19 C 10.25 19.601563 9.3125 19.5625 8.4375 19.5625 C 7.542969 19.5625 7.007813 18.847656 6.53125 18.21875 C 6.050781 17.59375 5.425781 17.539063 5.09375 17.5 C 4.761719 17.464844 4.671875 17.632813 4.84375 17.75 C 5.816406 18.433594 6.199219 19.269531 6.59375 20 C 6.949219 20.65625 7.679688 21 8.5 21 L 10.03125 21 C 10.019531 21.101563 10 21.214844 10 21.3125 L 10 23.375 C 6.316406 22.3125 3.464844 19.359375 2.53125 15.625 C 2.726563 15.515625 3.414063 15.132813 4.28125 15.03125 C 4.488281 15.007813 4.765625 15 5.0625 15 Z M 13.5 21 C 13.777344 21 14 21.222656 14 21.5 L 14 23.75 C 13.667969 23.78125 13.339844 23.8125 13 23.8125 L 13 21.5 C 13 21.222656 13.222656 21 13.5 21 Z M 11.5 21.59375 C 11.777344 21.59375 12 21.816406 12 22.09375 L 12 23.75 C 11.667969 23.71875 11.324219 23.683594 11 23.625 L 11 22.09375 C 11 21.816406 11.222656 21.59375 11.5 21.59375 Z M 15.5 21.59375 C 15.777344 21.59375 16 21.816406 16 22.09375 L 16 23.375 C 15.671875 23.46875 15.339844 23.5625 15 23.625 L 15 22.09375 C 15 21.816406 15.222656 21.59375 15.5 21.59375 Z">
-                  </path>
-                </svg>
-              </a>
-            </li>
-          </ul>
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Senior DevOps Engineer <span class="org">· agap2IT Portugal</span></div>
+          <div class="dates">May 2023 – Present</div>
         </div>
-      </section>
-    </main>
-  </body>
+        <div class="job-meta">Remote · Lisbon, Portugal</div>
+        <ul>
+          <li>Run the SaaS and IaaS environments behind Smart City services in several regions of Spain (Warpcom project): Kubernetes on OpenShift for SaaS, Docker for IaaS.</li>
+          <li>Automate VM deployments with Ansible and Jenkins, and monitor production with Nagios, Grafana and Splunk.</li>
+          <li>Migrated a customer portal's stack and CI/CD pipelines to Azure and Azure DevOps (Endiprev project), including Azure SQL and IIS workloads.</li>
+        </ul>
+        <div class="stack"><b>Stack:</b> OpenShift, Docker, Ansible, Jenkins, Azure DevOps, Azure, PostgreSQL, SQL Server, Nagios, Grafana, Splunk</div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">CTO <span class="org">· Tistto</span></div>
+          <div class="dates">Mar 2024 – Jul 2025</div>
+        </div>
+        <div class="job-meta">Remote · São Paulo, Brazil · Digital reputation monitoring startup</div>
+        <ul>
+          <li>Designed and built the whole platform from MVP to production: scraping bots for social media and official sources, internal APIs, an admin dashboard and AI-generated reports.</li>
+          <li>Used the Gemini API to classify the severity of reputation risks automatically.</li>
+          <li>Ran production on Google Kubernetes Engine with Helm, Terraform, Ansible and Azure DevOps CI/CD.</li>
+          <li>Led the engineering team, owned architecture and security, and represented technology with stakeholders, clients and strategic partners.</li>
+          <li>Selected for the Antler Brazil Residency 2024 and the Federal Police InnovaLab; took part in Web Summit Rio, Startup Summit, Rio Innovation Week and Campus Party.</li>
+        </ul>
+        <div class="stack"><b>Stack:</b> Python (Flask, Django), React, Tailwind, PostgreSQL, Gemini API, Selenium, GKE, Helm, Terraform, Docker, NGINX</div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">DevOps Analyst <span class="org">· Yaman</span></div>
+          <div class="dates">Nov 2023 – Mar 2024</div>
+        </div>
+        <div class="job-meta">Remote · São Paulo, Brazil</div>
+        <ul>
+          <li>Migrated Oi's Jenkins CI/CD to Azure DevOps (Server 2019 and SaaS), with reusable trunk-based and Gitflow pipeline templates and SonarCloud quality gates.</li>
+          <li>Owned DevOps standards for CERC's squads on GCP: build and deployment templates for GKE with Helm, code quality and vulnerability scanning.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">DevOps Analyst <span class="org">· 4Linux</span></div>
+          <div class="dates">Jun 2022 – Jun 2023</div>
+        </div>
+        <div class="job-meta">Remote · Brasília, Brazil</div>
+        <ul>
+          <li>Maintained the container cluster running OCS Inventory for Caixa Econômica Federal, one of the largest workstation inventories in the world, with hundreds of thousands of machines. Customized its Perl modules and Debian images.</li>
+          <li>Ran 4Linux's internal infrastructure on AWS, GCP and Azure container clusters (EKS, GKE), with Jenkins and Ansible AWX.</li>
+          <li>Taught DevOps, Linux and cloud courses, and created content for the company blog and Twitch (10K+ views).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Infrastructure &amp; Networks Assistant → Technical Lead <span class="org">· Sicoob</span></div>
+          <div class="dates">Jun 2016 – Aug 2021</div>
+        </div>
+        <div class="job-meta">Hybrid · Brasília, Brazil · Payments</div>
+        <ul>
+          <li>Grew from intern to technical lead of a 9-person support team, while also running Sicoob Payments' infrastructure.</li>
+          <li>Operated Linux (RHEL, Oracle Linux), AIX and Windows servers, OpenShift and Oracle VM. Automated with Ansible, Bash and PowerShell, and ran CI/CD in Jenkins.</li>
+          <li>Owned file transfer with IBM Connect:Direct and troubleshooting for mission-critical payment systems, with monitoring in Zabbix, Nagios and Grafana.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Earlier <span class="org">· Career transition and internship</span></div>
+          <div class="dates">2014 – 2022</div>
+        </div>
+        <ul>
+          <li>Aug 2021 – Jul 2022: dedicated year studying for a move into DevOps (AWS, Docker, Kubernetes, Terraform, Ansible, Jenkins).</li>
+          <li>Apr 2014 – Oct 2015: IT support intern at FIBRA / SESI-DF.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <div class="name">Sexta-feira · local-first voice assistant</div>
+        <div>Wake word, Whisper speech-to-text and Kokoro TTS. It routes each request between the Claude API and local models on Ollama, runs actions on the computer and the terminal, and reads a personal knowledge base. Runs as systemd services and works from a phone.</div>
+      </div>
+      <div class="item">
+        <div class="name"><a href="https://github.com/jonathanabrantes/Finance-Personal">Finance-Personal</a></div>
+        <div>Full-stack personal finance app (Django, React, PostgreSQL, Docker), built with AI-assisted development.</div>
+      </div>
+      <div class="item">
+        <div class="name"><a href="https://github.com/jonathanabrantes/kubernetes-terraform-shellscript-proxmox">Kubernetes on Proxmox with Terraform</a></div>
+        <div>Provisions VMs on Proxmox and bootstraps a 4-node Kubernetes cluster plus Jenkins with Terraform and shell scripts.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>AI &amp; LLMs</dt>
+        <dd>Claude (API, Claude Code, MCP), Gemini, OpenAI, Ollama, AI agents, prompt engineering, Whisper, neural TTS</dd>
+        <dt>Containers</dt>
+        <dd>Kubernetes (GKE, EKS, OpenShift), Helm, Docker, Docker Swarm, Rancher</dd>
+        <dt>IaC &amp; CI/CD</dt>
+        <dd>Terraform, Ansible / AWX, Azure DevOps, Jenkins, SonarCloud, Git</dd>
+        <dt>Cloud</dt>
+        <dd>Google Cloud, Azure, AWS, Oracle Cloud</dd>
+        <dt>Observability</dt>
+        <dd>Grafana, Splunk, Nagios, Zabbix, Graylog</dd>
+        <dt>Systems</dt>
+        <dd>Linux (RHEL, Oracle Linux, Ubuntu, Debian), AIX, Windows Server, Bash, PowerShell</dd>
+        <dt>Development</dt>
+        <dd>Python (Flask, Django, Selenium), React, Tailwind, PostgreSQL, REST APIs</dd>
+      </dl>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>Education</h2>
+        <div class="item">
+          <div class="name">B.S. Information Systems</div>
+          <div class="meta">UPIS · 2014 – 2019</div>
+        </div>
+        <div class="item">
+          <div class="name">Computer Technician</div>
+          <div class="meta">CEP Ceilândia · 2012 – 2013</div>
+        </div>
+        <h2 style="margin-top:12px">Languages</h2>
+        <div>Portuguese (native) · English (fluent) · Spanish (intermediate)</div>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <div class="item"><div class="name">Azure Pipelines: CI/CD, Docker and Kubernetes</div><div class="meta">Udemy · 2024</div></div>
+        <div class="item"><div class="name">ChatGPT Fundamentals: Chatbot Design &amp; Development</div><div class="meta">moOngy · 2024</div></div>
+        <div class="item"><div class="name">OCI 2023 Certified Foundations Associate</div><div class="meta">Oracle · 2023</div></div>
+        <div class="item"><div class="name">Google Cloud Essentials · AWS Technical Essentials · Azure Fundamentals</div><div class="meta">Google · AWS · Microsoft · 2023</div></div>
+      </div>
+    </section>
+
+    <p class="footer-note">Updated December 2026</p>
+  </main>
+
+</body>
 </html>
